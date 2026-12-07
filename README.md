@@ -1,2 +1,2 @@
-# walid-othman-kholmess-projet-jeux-vid-o
+# walid-othman-kholmess-projet-jeux-vidéo
 Pyxel push
