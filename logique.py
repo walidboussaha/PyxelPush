@@ -14,7 +14,10 @@ def est_gagne(grille):
 
 
 def deplacer(grille, direction):
-    l, c = trouver_joueur(grille)
+    position = trouver_joueur(grille)
+    if position is None:
+        return False
+    l, c = position
     dl, dc = 0, 0
     if direction == "HAUT":
         dl = -1
