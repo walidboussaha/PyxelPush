@@ -1,3 +1,6 @@
+from touches import lire_touche
+
+
 def charger_niveau(chemin_fichier):
     with open(chemin_fichier, "r", encoding="utf-8") as fichier:
         return fichier.read().splitlines()
@@ -25,7 +28,8 @@ while True:
                 joueur_y = y
                 joueur_x = x
 
-    touche = input("Tape z, q, s ou d (r pour recommencer, x pour quitter) : ").lower()
+    print("Flèches pour bouger (r pour recommencer, x pour quitter)")
+    touche = lire_touche()
     if touche == "x":
         break
     if touche == "r":
@@ -34,13 +38,13 @@ while True:
         continue
 
     dy, dx = 0, 0
-    if touche == "z":
+    if touche == "haut":
         dy = -1
-    elif touche == "s":
+    elif touche == "bas":
         dy = 1
-    elif touche == "q":
+    elif touche == "gauche":
         dx = -1
-    elif touche == "d":
+    elif touche == "droite":
         dx = 1
     else:
         print("Touche non reconnue.")
