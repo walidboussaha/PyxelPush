@@ -1,0 +1,61 @@
+def charger_niveau(chemin_fichier):
+    with open(chemin_fichier, "r", encoding="utf-8") as fichier:
+        return fichier.read().splitlines()
+
+
+niveau_3 = charger_niveau("niveau3.txt")
+sol = [list(ligne) for ligne in niveau_3]
+grille = [list(ligne) for ligne in niveau_3]
+coups = 0
+
+while True:
+    for ligne in grille:
+        print("".join(ligne))
+    print("Coups :", coups)
+
+    if all("$" not in ligne for ligne in grille):
+        print("Niveau réussi !")
+        break
+
+    joueur_y = 0
+    joueur_x = 0
+    for y in range(len(grille)):
+        for x in range(len(grille[y])):
+            if grille[y][x] in "@+":
+                joueur_y = y
+                joueur_x = x
+
+    touche = input("Tape z, q, s ou d (r pour recommencer, x pour quitter) : ").lower()
+    if touche == "x":
+        break
+    if touche == "r":
+        grille = [list(ligne) for ligne in niveau_3]
+        coups = 0
+        continue
+
+    dy, dx = 0, 0
+    if touche == "z":
+        dy = -1
+    elif touche == "s":
+        dy = 1
+    elif touche == "q":
+        dx = -1
+    elif touche == "d":
+        dx = 1
+    else:
+        print("Touche non reconnue.")
+        continue
+
+    ny, nx = joueur_y + dy, joueur_x + dx
+    if grille[ny][nx] == "#":
+        continue
+
+    if grille[ny][nx] in "$*":
+        by, bx = ny + dy, nx + dx
+        if grille[by][bx] in "#$*":
+            continue
+        grille[by][bx] = "*" if sol[by][bx] == "." else "$"
+
+    grille[joueur_y][joueur_x] = "." if sol[joueur_y][joueur_x] == "." else " "
+    grille[ny][nx] = "+" if sol[ny][nx] == "." else "@"
+    coups += 1
