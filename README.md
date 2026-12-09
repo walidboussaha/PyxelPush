@@ -4,11 +4,11 @@ Projet B1 – La Plateforme : un jeu de type **Sokoban** en Python avec la libra
 
 ## Composition du groupe
 
-- Walid
-- Othman
-- Kholmess
-
-<!-- À compléter : noms de famille et rôle de chacun -->
+| Membre | Rôle |
+|---|---|
+| **Walid Boussaha** | Règles du jeu (`logique.py`) : déplacement, poussée des caisses, détection de la victoire |
+| **Othman Madani Mezzi** | Niveaux `.txt` et prototype console (`console/`) |
+| **Kholmess Agniboua-Urbani** | Jeu graphique Pyxel (`main.py`) : boucle `update()` / `draw()`, affichage, touches |
 
 ## Description
 
@@ -90,6 +90,17 @@ Les meilleurs scores sont stockés dans `scores.txt`, une ligne par niveau : `nu
 | Caisse | carré | 9 (orange) |
 | Caisse sur cible | carré | 11 (vert) |
 | Joueur | rond | 8 (rose/rouge) |
+
+## Sons
+
+| Son | Quand |
+|---|---|
+| Note courte | Déplacement réussi |
+| Bruit grave | Déplacement bloqué (mur ou caisse bloquée) |
+| Arpège do-mi-sol-do | Niveau réussi |
+| Mélodie plus longue | Jeu terminé (après le niveau 3) |
+
+Après le dernier niveau, un écran « JEU TERMINÉ » s'affiche ; Entrée relance le niveau 1.
 
 ## Architecture
 

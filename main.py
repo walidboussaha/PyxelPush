@@ -97,10 +97,14 @@ def update():
     avant = [list(l) for l in grille]
     a_bouge = bouger_simple(grille, sol, touche)
     if a_bouge:
+        pyxel.play(0, 0)
         coups += 1
         victoire = est_gagne(grille) if est_gagne else gagne_simple(grille)
         if victoire:
             sauver_score(idx + 1, coups)
+            pyxel.play(0, 3 if idx == len(niveaux) - 1 else 2)
+    else:
+        pyxel.play(0, 1)
 def draw():
     pyxel.cls(1)
     pyxel.rect(0, 0, pyxel.width, HUD_H, 0)
@@ -128,5 +132,16 @@ def draw():
         pyxel.rectb(12, pyxel.height // 2 - 14, pyxel.width - 24, 28, 11)
         pyxel.text(20, pyxel.height // 2 - 8, "NIVEAU REUSSI !", 11)
         pyxel.text(20, pyxel.height // 2 + 2, "ENTREE: Niveau suivant", 7)
+    if victoire and idx == len(niveaux) - 1:
+        # Ecran de fin : dessine par-dessus le message de victoire du dernier niveau
+        pyxel.rect(12, pyxel.height // 2 - 14, pyxel.width - 24, 28, 0)
+        pyxel.rectb(12, pyxel.height // 2 - 14, pyxel.width - 24, 28, 10)
+        pyxel.text(20, pyxel.height // 2 - 8, "JEU TERMINE ! BRAVO !", 10)
+        pyxel.text(20, pyxel.height // 2 + 2, "ENTREE: Rejouer depuis le niveau 1", 7)
 pyxel.init(largeur, hauteur, title="Pyxel Push")
+# Sons : notes, timbre (p=pulse, s=carre, n=bruit), volume, effet (n=aucun, f=fondu), vitesse
+pyxel.sounds[0].set("c3", "p", "3", "n", 5)                  # deplacement
+pyxel.sounds[1].set("c1", "n", "4", "f", 8)                  # deplacement bloque
+pyxel.sounds[2].set("c3e3g3c4", "p", "5", "n", 8)            # niveau reussi
+pyxel.sounds[3].set("c3e3g3c4e4g4c4", "s", "6", "n", 10)    # jeu termine
 pyxel.run(update, draw)
