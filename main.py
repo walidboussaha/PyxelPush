@@ -8,6 +8,27 @@ TAILLE = 24
 HUD_H = 28
 NIVEAUX = ["niveau1.txt", "niveau2.txt", "niveau3.txt"]
 DIRS = {"haut": (-1, 0), "bas": (1, 0), "gauche": (0, -1), "droite": (0, 1)}
+SCORES = "scores.txt"
+def lire_scores():
+    # Leaderboard : une ligne par niveau, format "numero_niveau meilleur_nombre_de_coups"
+    scores = {}
+    try:
+        with open(SCORES, "r", encoding="utf-8") as f:
+            for ligne in f.read().splitlines():
+                morceaux = ligne.split()
+                if len(morceaux) == 2:
+                    scores[int(morceaux[0])] = int(morceaux[1])
+    except FileNotFoundError:
+        pass
+    return scores
+def sauver_score(numero, nb_coups):
+    # On garde seulement le meilleur score (le plus petit nombre de coups)
+    scores = lire_scores()
+    if numero not in scores or nb_coups < scores[numero]:
+        scores[numero] = nb_coups
+        with open(SCORES, "w", encoding="utf-8") as f:
+            for n in sorted(scores):
+                f.write(f"{n} {scores[n]}\n")
 def charger(fichier):
     with open(fichier, "r", encoding="utf-8") as f:
         return [list(ligne) for ligne in f.read().splitlines() if ligne.strip()]
@@ -78,11 +99,15 @@ def update():
     if a_bouge:
         coups += 1
         victoire = est_gagne(grille) if est_gagne else gagne_simple(grille)
+        if victoire:
+            sauver_score(idx + 1, coups)
 def draw():
     pyxel.cls(1)
     pyxel.rect(0, 0, pyxel.width, HUD_H, 0)
     pyxel.text(8, 6, f"NIVEAU {idx + 1}/{len(niveaux)}   COUPS: {coups}", 7)
     pyxel.text(8, 17, "FLECHES/ZQSD: Bouger  R: Reset  N: Suivant", 6)
+    record = lire_scores().get(idx + 1)
+    pyxel.text(120, 6, f"RECORD: {record if record is not None else '-'}", 10)
     for y, ligne in enumerate(grille):
         for x, case in enumerate(ligne):
             px = x * TAILLE
