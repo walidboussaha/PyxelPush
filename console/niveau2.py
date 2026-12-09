@@ -6,9 +6,9 @@ def charger_niveau(chemin_fichier):
         return fichier.read().splitlines()
 
 
-niveau_3 = charger_niveau("niveau3.txt")
-sol = [list(ligne) for ligne in niveau_3]
-grille = [list(ligne) for ligne in niveau_3]
+niveau_2 = charger_niveau("niveaux/niveau2.txt")
+sol = [list(ligne) for ligne in niveau_2]
+grille = [list(ligne) for ligne in niveau_2]
 coups = 0
 
 while True:
@@ -33,7 +33,7 @@ while True:
     if touche == "x":
         break
     if touche == "r":
-        grille = [list(ligne) for ligne in niveau_3]
+        grille = [list(ligne) for ligne in niveau_2]
         coups = 0
         continue
 

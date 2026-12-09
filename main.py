@@ -6,7 +6,7 @@ except ImportError:
     est_gagne = None
 TAILLE = 24
 HUD_H = 28
-NIVEAUX = ["niveau1.txt", "niveau2.txt", "niveau3.txt"]
+NIVEAUX = ["niveaux/niveau1.txt", "niveaux/niveau2.txt", "niveaux/niveau3.txt"]
 DIRS = {"haut": (-1, 0), "bas": (1, 0), "gauche": (0, -1), "droite": (0, 1)}
 SCORES = "scores.txt"
 def lire_scores():

@@ -30,7 +30,15 @@ pip install pyxel
 python main.py
 ```
 
-Version console (prototype, un fichier par niveau) : `python niveau1.py`, `python niveau2.py`, `python niveau3.py`.
+Version console (prototype, un fichier par niveau), à lancer depuis la racine du projet :
+
+```bash
+python console/niveau1.py
+```
+
+(remplacer `niveau1` par `niveau2` ou `niveau3`)
+
+> Toujours lancer les commandes depuis le dossier `PyxelPush/` : les chemins des niveaux sont relatifs à ce dossier.
 
 ## Commandes
 
@@ -44,7 +52,7 @@ Version console (prototype, un fichier par niveau) : `python niveau1.py`, `pytho
 
 ## Les niveaux (fichiers .txt)
 
-Les niveaux sont dans `niveau1.txt`, `niveau2.txt`, `niveau3.txt`, au format standard Sokoban :
+Les niveaux sont dans le dossier `niveaux/` (`niveau1.txt`, `niveau2.txt`, `niveau3.txt`), au format standard Sokoban :
 
 | Caractère | Signification |
 |---|---|
@@ -85,9 +93,30 @@ Les meilleurs scores sont stockés dans `scores.txt`, une ligne par niveau : `nu
 
 ## Architecture
 
-- `main.py` : jeu Pyxel (chargement des niveaux, `update()` pour la logique, `draw()` pour l'affichage, leaderboard)
-- `logique.py` : fonctions de règles (`trouver_joueur`, `deplacer`, `est_gagne`)
-- `touches.py` : lecture des touches clavier pour la version console
-- `niveau1.py`, `niveau2.py`, `niveau3.py` : version console du jeu
-- `niveau1.txt`, `niveau2.txt`, `niveau3.txt` : les niveaux
-- `scores.txt` : créé automatiquement, meilleurs scores
+```
+PyxelPush/
+├── main.py           # Jeu Pyxel : chargement des niveaux, update() (logique), draw() (affichage), leaderboard
+├── logique.py        # Règles du jeu : trouver_joueur, deplacer, est_gagne
+├── niveaux/          # Les niveaux au format Sokoban
+│   ├── niveau1.txt
+│   ├── niveau2.txt
+│   └── niveau3.txt
+├── console/          # Prototype du jeu en console (première étape du projet)
+│   ├── niveau1.py
+│   ├── niveau2.py
+│   ├── niveau3.py
+│   └── touches.py    # Lecture des touches clavier en console
+├── scores.txt        # Créé automatiquement : meilleurs scores (non versionné)
+└── README.md
+```
+
+## Organisation Git
+
+Chaque membre a travaillé sur sa propre branche, puis tout a été fusionné dans `main` :
+
+| Branche | Contenu |
+|---|---|
+| `walid` | Règles du jeu (`logique.py`) |
+| `othman` | Niveaux `.txt` et version console |
+| `kholmess` | Jeu Pyxel (`main.py`) |
+| `main` | Version finale assemblée |
